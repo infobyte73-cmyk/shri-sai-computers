@@ -15,7 +15,7 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <h1 className="text-xl font-bold text-blue-700">SHRI SAI COMPUTERS</h1>
           <nav className="hidden gap-6 text-sm font-medium md:flex">
-            <a href="#" className="hover:text-blue-700">All Laptops</a>
+            <a href="/laptops" className="hover:text-blue-700">All Laptops</a>
             <a href="#" className="hover:text-blue-700">Dell</a>
             <a href="#" className="hover:text-blue-700">HP</a>
             <a href="#" className="hover:text-blue-700">Lenovo</a>
