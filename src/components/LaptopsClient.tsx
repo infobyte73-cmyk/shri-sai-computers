@@ -20,10 +20,10 @@ const ssdOptions = [
 const conditionOptions = ["New", "Open Box", "Refurbished", "Used"].map((c) => ({ value: c, label: c }));
 
 const priceRanges = [
-  { value: "under20", label: "₹20,000 से कम", min: 0, max: 19999 },
+  { value: "under20", label: "Under ₹20,000", min: 0, max: 19999 },
   { value: "20to30", label: "₹20,000 - ₹30,000", min: 20000, max: 30000 },
   { value: "30to45", label: "₹30,000 - ₹45,000", min: 30000, max: 45000 },
-  { value: "above45", label: "₹45,000 से ऊपर", min: 45001, max: Infinity },
+  { value: "above45", label: "Above ₹45,000", min: 45001, max: Infinity },
 ];
 
 function FilterSelect({
@@ -45,7 +45,7 @@ function FilterSelect({
         onChange={(e) => onChange(e.target.value)}
         className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
       >
-        <option value="">सभी</option>
+        <option value="">All</option>
         {options.map((o) => (
           <option key={o.value} value={o.value}>
             {o.label}
@@ -56,8 +56,8 @@ function FilterSelect({
   );
 }
 
-export default function LaptopsClient() {
-  const [brand, setBrand] = useState("");
+export default function LaptopsClient({ fixedBrand }: { fixedBrand?: string }) {
+  const [brand, setBrand] = useState(fixedBrand ?? "");
   const [price, setPrice] = useState("");
   const [processor, setProcessor] = useState("");
   const [generation, setGeneration] = useState("");
@@ -79,7 +79,7 @@ export default function LaptopsClient() {
   );
 
   function resetAll() {
-    setBrand("");
+    setBrand(fixedBrand ?? "");
     setPrice("");
     setProcessor("");
     setGeneration("");
@@ -92,7 +92,9 @@ export default function LaptopsClient() {
     <div>
       <section className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 md:p-6">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
-          <FilterSelect label="Brand" value={brand} onChange={setBrand} options={brandOptions} />
+          {!fixedBrand && (
+            <FilterSelect label="Brand" value={brand} onChange={setBrand} options={brandOptions} />
+          )}
           <FilterSelect
             label="Price Range"
             value={price}
@@ -108,17 +110,17 @@ export default function LaptopsClient() {
 
         <div className="mt-4 flex items-center justify-between">
           <p className="text-sm text-slate-600">
-            <span className="font-bold text-slate-900">{result.length}</span> लैपटॉप मिले
+            <span className="font-bold text-slate-900">{result.length}</span> laptops found
           </p>
           <button onClick={resetAll} className="text-sm font-semibold text-blue-700 hover:underline">
-            सभी filters हटाएं
+            Clear all filters
           </button>
         </div>
       </section>
 
       {result.length === 0 ? (
         <div className="mt-10 rounded-2xl bg-white p-10 text-center text-slate-600 ring-1 ring-slate-200">
-          इन filters से कोई लैपटॉप नहीं मिला। कुछ filters बदलकर देखें।
+          No laptops match these filters. Try changing a filter.
         </div>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
